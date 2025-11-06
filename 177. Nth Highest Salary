@@ -1,0 +1,23 @@
+CREATE FUNCTION getNthHighestSalary(@N INT) RETURNS INT AS
+BEGIN
+
+  declare @res int;
+  declare @cnt int;
+   select @cnt=count(distinct salary) from Employee;
+   if @cnt<@N or @N<=0
+        begin
+          set @res=null; RETURN @res;
+        end
+   else
+      begin
+          select @res=min(salary)
+          from (
+           select distinct top (@N) salary
+           from Employee
+           order by salary desc
+          ) as a;
+          
+      end
+     RETURN @res;
+   
+END
