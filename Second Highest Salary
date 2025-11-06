@@ -1,0 +1,7 @@
+select 
+case when count(salary)=1 then null 
+else  min(salary) end as  SecondHighestSalary
+from 
+(select distinct top 2 salary
+from Employee 
+order by salary desc) as a
